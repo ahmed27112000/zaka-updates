@@ -39,9 +39,11 @@ def build(count, path):
     for i in range(count):
         code = 'ZK%d' % (3000 + i // 3)
         im = page(i + 1)
+        # ركن الملصق لازم يفضل فاضي في كل الصفحات: لو فيه حبر في الركن السيرفر
+        # بيفتكره ملصق مش مقروء ويحوّل الصفحة لـ«غير معروف» بدل ما يربطها بالطالب.
+        im.paste((255, 255, 255), (W - 700, 0, W, 620))
         if i % 3 == 0:
             qr = Image.open(os.path.join(QR, code + '.png')).convert('RGB')
-            im.paste((255, 255, 255), (W - 620, 40, W - 60, 460))
             im.paste(qr.resize((380, 380)), (W - 500, 60))
         fp = os.path.join(OUT, 'p%03d.jpg' % i)
         im.save(fp, quality=62, subsampling=2)

@@ -1,28 +1,38 @@
-قياس worker threads على GitHub Actions (4 أنوية)
-================================================
+قياس worker threads على GitHub Actions (4 أنوية) — النسخة المنشورة 2.19.17
+==========================================================================
+
+الفكرة: الرنر بتاع GitHub Actions فيه 4 أنوية. بنقيس النسخة المنشورة 2.19.17
+نفسها (مش نسخة + باتش) بـ1 و2 و4 عوامل، على 12 و60 و90 صفحة.
 
 الملفات:
   .github/workflows/bench-scan.yml   ← الـworkflow (بيتشغّل يدوي من تبويب Actions)
-  bench/run.js                       ← القياس نفسه (زمن + ذروة ذاكرة + md5 للملفات الناتجة)
-  bench/make_fixtures.py             ← بيبني ملفات 12 و60 و90 صفحة (2481×3508، ~500 كيلو/صفحة، ملصق كل 3 صفحات)
+  bench/run.js                       ← القياس نفسه: زمن + ذروة ذاكرة + md5 للملفات الناتجة
+  bench/make_fixtures.py             ← بيبني ملفات 12 و60 و90 صفحة (2481×3508، ~500 كيلو/صفحة، ملصق QR كل 3 صفحات)
   bench/mkqr.js, bench/mkpdf.js      ← مولّدات الـQR والـPDF (بتستخدم node_modules اللي جوه نسخة البرنامج)
-  bench/zaka-workers-2.19.15.patch   ← الباتش اللي بيتقاس
 
-خطوات التشغيل (لمرة واحدة):
-  1) من جذر ريبو zaka-updates: انسخ الملفات دي زي ما هي
+خطوات التشغيل (مرة واحدة):
+  1) من جذر ريبو zaka-updates:
        mkdir -p .github/workflows bench
-       cp bench-scan.yml .github/workflows/bench-scan.yml
-  2) اعمل commit و push على الفرع الافتراضي (أو فرع مؤقت — بس الـworkflow لازم يكون على الفرع الافتراضي
-     عشان زرار Run workflow يظهر؛ أو شغّله من الفرع بنفسه).
-  3) من تبويب Actions → bench-scan → Run workflow.
-  4) خد اللوج (حوالي 10-15 دقيقة). كل سطر فيه JSON فيه: pages / ms / secPerPage / peakRssMB / filesMd5.
-  5) امسح الـworkflow من الريبو (والملفات اللي تحته) واعمل commit تاني — عشان التاريخ يفضل نضيف.
+       cp .github/workflows/bench-scan.yml .github/workflows/bench-scan.yml
+       cp bench/run.js bench/make_fixtures.py bench/mkqr.js bench/mkpdf.js bench/README.txt bench/
+  2) commit و push على الفرع الافتراضي (الـworkflow لازم يكون على الفرع الافتراضي
+     عشان زرار Run workflow يظهر).
+  3) تبويب Actions → bench-scan → Run workflow (سيب الإصدار 2.19.17).
+  4) خد اللوج (حوالي 15-25 دقيقة). كل سطر JSON فيه:
+       pages / ms / secPerPage / peakRssMB / filesMd5
+     والتسميات: published-1w / published-2w / published-4w.
+  5) امسح الـworkflow من الريبو واعمل commit تاني — عشان التاريخ يفضل نضيف.
 
-المقارنة اللي في اللوج:
-  - 2.19.15-before : النسخة المنشورة زي ما هي (عامل واحد)
-  - patched-1w      : الباتش على نواة واحدة
-  - patched-2w      : الباتش بعاملين
-  - patched-4w      : الباتش بـ4 عوامل (الرنر)
-  المهم: filesMd5 لازم يبقى **نفس الرقم** في كل الحالات (ده إثبات إن الناتج مطابق).
+إزاي نقرا النتيجة:
+  - الزمن المفروض ينزل مع زيادة العوامل (ms بتاعة 4w أقل من 1w) على 60 و90 صفحة.
+  - filesMd5 لازم يبقى **نفس الرقم** في الـ9 حالات (3 أحجام × 3 أعداد عوامل).
+    أي اختلاف = مشكلة في التوازي، والقياس ملوش قيمة.
+  - peakRssMB هي ذروة الذاكرة: المفروض تزيد مع عدد العوامل (كل عامل بيفك صفحة كاملة).
 
-ملاحظة: الـworkflow بينزّل نسخة 2.19.15 من الريلز بنفسه، فمش محتاج ترفع أي ملف كبير.
+الأرقام المتوقعة للتشغيل الصح (اتأكدت منها محليًا على 2.19.17):
+  12 صفحة → students=4  attached=8  unknown=0
+  60 صفحة → students=20 attached=40 unknown=0
+  90 صفحة → students=30 attached=60 unknown=0
+لو ظهر unknown أكبر من صفر يبقى الملفات اتولّدت غلط (حبر في ركن الملصق) والقياس ملوش معنى.
+
+الـworkflow بينزّل النسخة من الريلز بنفسه، فمش محتاج ترفع أي ملف كبير.
