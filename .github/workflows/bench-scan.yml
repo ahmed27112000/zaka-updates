@@ -1,0 +1,56 @@
+name: bench-scan
+
+# مؤقت — بيقيس أداء مسح دفعات الصفحات على 4 أنوية (رنر GitHub) لنسخة 2.19.17:
+# عامل واحد مقابل 2 مقابل 4 عوامل، على 12 و60 و90 صفحة. بيتشغّل يدوي من تبويب Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'إصدار القياس (افتراضي 2.19.17)'
+        required: false
+        default: '2.19.17'
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: نزّل النسخة المنشورة وفكّها
+        run: |
+          V="${{ github.event.inputs.version }}"
+          if [ -z "$V" ]; then V="2.19.17"; fi
+          echo "measuring $V"
+          curl -sL -o rel.zip "https://github.com/ahmed27112000/zaka-updates/releases/download/v$V/Zaka-Update-v$V.zip"
+          mkdir -p app && cd app && unzip -q ../rel.zip
+          grep '"version"' app/package.json
+          node --check app/lib/scanner.js
+
+      - name: عدّ الأنوية
+        run: |
+          nproc
+          node -e "console.log('availableParallelism', require('os').availableParallelism(), '| ramGB', (require('os').totalmem()/1073741824).toFixed(1))"
+
+      - name: تجهيز الملفات
+        run: |
+          python3 -m pip install --quiet pillow numpy
+          python3 bench/make_fixtures.py "$PWD/app/app" "$PWD/fx"
+
+      - name: قياس — عامل واحد
+        run: |
+          for n in 12 60 90; do
+            node bench/run.js "$PWD/app/app" "$PWD/fx/batch$n.pdf" 1 "published-1w"
+          done
+
+      - name: قياس — عاملين
+        run: |
+          for n in 12 60 90; do
+            node bench/run.js "$PWD/app/app" "$PWD/fx/batch$n.pdf" 2 "published-2w"
+          done
+
+      - name: قياس — 4 عوامل
+        run: |
+          for n in 12 60 90; do
+            node bench/run.js "$PWD/app/app" "$PWD/fx/batch$n.pdf" 4 "published-4w"
+          done
