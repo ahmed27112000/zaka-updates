@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوسطجي</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+  /* الثيم قبل أول رسم عشان مفيش وميض: نفس المفتاح اللي app.js بيستخدمه */
+  (function () {
+    try {
+      var t = localStorage.getItem('zaka.theme');
+      var m = String(location.search).match(/[?&]theme=(light|dark)/);
+      if (m) t = m[1];
+      if (t !== 'dark' && t !== 'light') t = 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+  <div id="dataWarnBox" class="datawarn"></div>
+<svg id="icon-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8 19 12 7.5 19.2V4.8Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7.2h15M9.5 7.2V4.6h5v2.6M6.6 7.2l.9 12.2h9l.9-12.2"/><path d="M10.4 10.8v5.4M13.6 10.8v5.4"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 3.5 7.5 20.5M16.5 3.5l-2 17M4 8.5h16M3 15.5h16"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="m4.5 17.5 4.6-4.6 3 3L15 12.5l4.5 4.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.7L12 12.9 3.5 8.2 12 3.5Z"/><path d="m3.5 13.2 8.5 4.7 8.5-4.7"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.6"/><path d="M14 14h2.5v2.5H14zM19.5 14v2.5M14 19.5h3M19.5 19.5h.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.2 12.4 11.8"/><path d="M21 3.2 14.8 21l-4.2-8.1L2.5 8.7 21 3.2Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17M7.5 20.5v-9M12 20.5V5.5M16.5 20.5v-6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h9M17.5 7.5H20M4 16.5h4M12.5 16.5H20"/><circle cx="15.2" cy="7.5" r="2.2"/><circle cx="10.2" cy="16.5" r="2.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.2v5h-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.4a4.6 4.6 0 0 0 6.5 0l2-2a4.6 4.6 0 0 0-6.5-6.5l-1 1"/><path d="M13.8 10.6a4.6 4.6 0 0 0-6.5 0l-2 2a4.6 4.6 0 0 0 6.5 6.5l1-1"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4.6M15 3.5v4.6M6.4 8.1h11.2v2.6a5.6 5.6 0 0 1-11.2 0V8.1ZM12 16.3v4.2"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8.2"/><path d="M7.4 6.6a7.2 7.2 0 1 0 9.2 0"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 20.5H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h10.5L20 8v11a1.5 1.5 0 0 1-1 1.5Z"/><path d="M8 3.5v5.2h6.5M8.2 13.8h7.6v6.7H8.2z"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8.2V3.5h10v4.7"/><path d="M7 17.5H5.2A1.7 1.7 0 0 1 3.5 15.8v-4a1.7 1.7 0 0 1 1.7-1.7h13.6a1.7 1.7 0 0 1 1.7 1.7v4a1.7 1.7 0 0 1-1.7 1.7H17"/><rect x="7" y="13.6" width="10" height="6.9" rx="1.2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.6m0 0 4-4m-4 4-4-4M4 20.5h16"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.2 3.5h7.3L19 9v11.5H6.2Z"/><path d="M13.5 3.5V9H19"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20.5V8.9m0 0 4 4m-4-4-4 4M4 3.5h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.2 7V4.8h5.6V7M6.4 7l.9 13h9.4l.9-13M10.2 11v5.2M13.8 11v5.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.2 4.6 19 12 7.2 19.4V4.6Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8.2 10V7.4a3.8 3.8 0 0 1 7.6 0V10"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8.2 10V7.4a3.8 3.8 0 0 1 7.2-1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.3A8.2 8.2 0 1 1 10.4 4a6.6 6.6 0 0 0 9.8 10.3Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 6.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h13.6m0 0-4.8-4.8m4.8 4.8-4.8 4.8"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5.4m0 0 4.8-4.8M5.4 12l4.8 4.8"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4.2 9.2h9.6a5.2 5.2 0 0 1 0 10.4H8.4"/><path d="m4.2 9.2 4-4M4.2 9.2l4 4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4.2 10V8.6A3.1 3.1 0 0 1 7.3 5.5h11.5"/><path d="m15.6 2.4 3.2 3.1-3.2 3.1"/><path d="M19.8 14v1.4a3.1 3.1 0 0 1-3.1 3.1H5.2"/><path d="m8.4 21.6-3.2-3.1 3.2-3.1"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20.5 11.8a7.3 7.3 0 0 1-7.3 7.3H8.6L4 21.5v-5.6a7.3 7.3 0 0 1 6.9-9.4h2.3a7.3 7.3 0 0 1 7.3 5.3Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.6 7.7v5.6l-3.8 1.9v-7.5L3.5 5Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2 21 20H3L12 4.2Z"/><path d="M12 10v4.2M12 17.2h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21v-5.6M8.4 3.5h7.2l-.9 4.8 3.3 3.3v2.1H6v-2.1l3.3-3.3-.9-4.8Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.4" r="3.2"/><path d="M3.4 19.6a5.9 5.9 0 0 1 11.6 0"/><path d="M16.2 5.6a3 3 0 0 1 0 5.6M17.4 19.6a5.9 5.9 0 0 0-1.9-4.3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 5.4 13.8h5.6l-1 7.7 8-11.5h-5.6l.8-7.5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 6.1v6c0 4.1 2.9 7.2 7 8.7 4.1-1.5 7-4.6 7-8.7v-6l-7-2.9Z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M14.6 4.4V2.2M14.6 15.6v-2.2M7.4 9.9h2.2M19.6 9.9h2.2M17.1 12.4l1.6 1.6M17.1 7.4l1.6-1.6M3.2 20.8 12.4 11.6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8l-4.5-4.5Z"/><path d="M14 3.5V8h4.5"/></symbol>
+  </defs>
+</svg>
+
+<aside class="side">
+  <div class="brand">
+    <div class="logo"><img src="/favicon.ico" alt="بوسطجي" width="46" height="46" style="width:46px;height:46px;object-fit:cover;border-radius:12px"></div>
+    <div>
+      <div class="bname">بوسطجي</div>
+      <div class="bsub">ASTEN</div>
+      <div class="verline"><b id="verBadge">v2.20.11</b></div>
+    </div>
+  </div>
+
+  <nav>
+    <button data-tab="senders" class="active"><svg class="ic" aria-hidden="true"><use href="#i-hash"></use></svg> الأرقام</button>
+    <button data-tab="data"><svg class="ic" aria-hidden="true"><use href="#i-table"></use></svg> البيانات</button>
+    <button data-tab="images"><svg class="ic" aria-hidden="true"><use href="#i-image"></use></svg> الصور</button>
+    <button data-tab="order"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg> ترتيب مجموعة</button>
+    <button data-tab="qr"><svg class="ic" aria-hidden="true"><use href="#i-qr"></use></svg> أكواد QR</button>
+    <button data-tab="grading"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> التصحيح</button>
+    <button data-tab="assign"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg> التوزيع</button>
+    <button data-tab="send"><svg class="ic" aria-hidden="true"><use href="#i-send"></use></svg> الإرسال</button>
+    <button data-tab="report"><svg class="ic" aria-hidden="true"><use href="#i-chart"></use></svg> التقرير</button>
+    <button data-tab="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"></use></svg> الإعدادات</button>
+  </nav>
+
+  <div class="sfoot">
+    <div class="sidecard">
+      <div class="l1"><span class="dot-ic" style="background:#34d399"></span><b id="sideStatus">—</b></div>
+      <span id="sideToday">—</span>
+    </div>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="تبديل الوضع الفاتح/المظلم">
+      <span id="themeLabel">الوضع المظلم</span><span class="tt-ic" id="themeIc"></span>
+    </button>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="wordmark"><img class="wm-mark" src="/favicon.ico" alt=""><span class="wm-stack"><span class="wm-text">بوسطجي</span><span class="wm-signature">ASTEN</span></span></div>
+    <div class="chips">
+      <span class="chipstat"><span class="dot-ic" style="background:#7456f0"></span><b id="hdr">0</b> طالب</span>
+      <span class="chipstat"><span class="dot-ic" style="background:#35a9e6"></span><b id="chipGuardians">0</b> ولي أمر</span>
+      <span class="chipstat"><span class="dot-ic" style="background:#34d399"></span><b id="chipSentToday">0</b> أرسل اليوم</span>
+      <span class="chipstat"><b id="chipReplied">0</b> ردّوا</span>
+      <span class="chipstat"><b id="chipWaiting">0</b> مستني رد</span>
+      <span class="chipstat"><b id="chipMissing">0</b> ناقص رقم</span>
+    </div>
+    <div class="topactions">
+      <button class="ghost" onclick="refresh()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg> تحديث</button>
+      <button class="help" data-help="intro" title="إزاي البرنامج بيشتغل">؟</button>
+    </div>
+  </div>
+
+  <!-- ===================== شريط حالة التصحيح (دائم) ===================== -->
+  <div id="gradeBar" class="gradebar" data-state="idle">
+    <span class="gb-dot"></span>
+    <b class="gb-title">التصحيح</b>
+    <span class="gb-msg" id="gbMsg">جاهز — مفيش تصحيح شغال</span>
+    <span class="gb-track"><i id="gbFill"></i></span>
+    <span class="gb-count" id="gbCount"></span>
+    <button class="gb-open" id="gbOpen" onclick="showTab('grading')">افتح التصحيح</button>
+  </div>
+
+  <!-- ===================== الأرقام ===================== -->
+  <section id="tab-senders" class="active">
+    <div class="card addbar">
+      <div class="addlbl">إضافة رقم</div>
+      <input id="newNum" placeholder="01xxxxxxxxx" dir="ltr" inputmode="numeric" style="width:170px">
+      <input id="newName" placeholder="اسم الرقم (مثال: مستر أحمد)" dir="auto" style="width:210px">
+      <button class="act" onclick="addSender()"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> إضافة الرقم</button>
+      <button class="help" data-help="addnum" style="margin-inline-start:2px">؟</button>
+      <span class="muted">بعد الإضافة اضغط «ربط» ← هيظهرلك كود 8 حروف.</span>
+    </div>
+
+    <p class="slist-summary" id="sendersSummary"></p>
+    <div id="sendersList" class="slist"></div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>بروكسي لكل رقم (اختياري)</h2></div>
+        <button class="help" data-help="proxy">؟</button>
+      </div>
+      <p class="muted" style="margin:0">كل رقم ليه خانة بروكسي لوحده جوّه كارته تحت. سيبها فاضية = الرقم شغال مباشر زي الأول. اضغط «؟» للتفاصيل والتحذيرات.</p>
+    </div>
+  </section>
+
+  <!-- ===================== البيانات ===================== -->
+  <section id="tab-data">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>استيراد ملف الطلاب (Excel / CSV)</h2></div>
+        <button class="help" data-help="import">؟</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <label class="muted"><input type="radio" name="impMode" value="merge" checked> إضافة/تحديث بس (مابيمسحش حد)</label>
+        <label class="muted"><input type="radio" name="impMode" value="replace"> استبدال الكل (بيمسح اللي مش في الملف)</label>
+      </div>
+      <div class="drop" id="dataDrop">اضغط لاختيار الملف — الأعمدة: كود الطالب | اسم الطالب | الصف | المجموعة | رقم ولي الأمر</div>
+      <input type="file" id="dataFile" accept=".xlsx,.xls,.csv" style="display:none">
+      <div id="importResult" class="muted" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>الطلاب</h2><span class="muted" id="studentsCount"></span></div>
+        <button class="help" data-help="students">؟</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <input id="q" placeholder="بحث بالاسم أو الكود أو الرقم" dir="auto" style="width:240px" oninput="loadStudents()">
+        <select id="fGrade" onchange="loadStudents()"><option value="">كل الصفوف</option></select>
+        <select id="fGroup" onchange="loadStudents()"><option value="">كل المجموعات</option></select>
+        <select id="fStatus" onchange="loadStudents()">
+          <option value="">كل الحالات</option>
+          <option value="replied">رد ✓</option>
+          <option value="ignored">مردش (مستثني)</option>
+          <option value="waiting">مستني رد (أخد ترحيب)</option>
+          <option value="notsent">لسه ما اتبعتلوش حاجة</option>
+        </select>
+        <button class="ghost" onclick="openStudentForm()"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> إضافة طالب</button>
+      </div>
+
+      <div class="card" id="stuForm" style="display:none;margin-bottom:12px">
+        <h3 id="stuFormTitle" style="margin:0 0 10px">إضافة طالب جديد</h3>
+        <div class="row">
+          <input id="stuCode" placeholder="الكود (مثال 1001)" dir="auto">
+          <input id="stuName" placeholder="اسم الطالب" dir="auto">
+          <input id="stuGrade" list="stuGrades" placeholder="الصف" dir="auto">
+          <input id="stuGroup" list="stuGroups" placeholder="المجموعة" dir="auto">
+          <input id="stuPhone" placeholder="رقم ولي الأمر" title="مثال: 01012345678" dir="ltr" style="min-width:190px">
+        </div>
+        <datalist id="stuGrades"></datalist>
+        <datalist id="stuGroups"></datalist>
+        <div class="row" style="margin-top:10px">
+          <button class="act" onclick="saveStudent()">حفظ</button>
+          <button class="ghost" onclick="closeStudentForm()">إلغاء</button>
+          <span class="muted" id="stuFormMsg"></span>
+        </div>
+      </div>
+
+      <div style="overflow:auto">
+        <table id="studentsTable">
+          <thead><tr><th>الكود</th><th>الاسم</th><th>الصف</th><th>المجموعة</th><th>رقم ولي الأمر</th><th>هيبعت من</th><th>رد؟</th><th>تعديل</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" onclick="pagePrev()"><svg class="ic" aria-hidden="true"><use href="#i-arrow-r"></use></svg> السابق</button>
+        <span class="muted" id="pageInfo"></span>
+        <button class="ghost" onclick="pageNext()"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"></use></svg> التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== الصور ===================== -->
+  <section id="tab-images">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>رفع صور الشيتات</h2></div>
+        <button class="help" data-help="images">؟</button>
+      </div>
+      <div class="drop" id="imgDrop">اضغط لاختيار صور الشيتات أو ملف PDF (المطابقة بالكود من اسم الملف — للصور القديمة)</div>
+      <input type="file" id="imgFile" multiple accept=".jpg,.jpeg,.png,.pdf" style="display:none">
+      <div id="imgResult" class="muted" style="margin-top:10px"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="danger" onclick="clearImages()"><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg> مسح كل الصور</button>
+        <span class="muted" id="imgClearInfo">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>حالة المطابقة</h2></div>
+        <button class="help" data-help="match">؟</button>
+      </div>
+      <div class="grid" id="imgStats"></div>
+      <div id="missingBox" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card" id="ambCard" style="display:none;border-color:rgba(251,191,36,.55)">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>ملفات صور فيها أكتر من كود</h2></div>
+      </div>
+      <p class="muted">الملف اللي فيه أكتر من كود مش بيتحسب لأي طالب، عشان البرنامج مايبعتش صورة لحد مش صاحبها.
+        سمّي الملف بكود واحد بس (مثال: <b dir="ltr">S0001.jpg</b>) وأعد رفعه.</p>
+      <div id="ambBox"></div>
+    </div>
+
+    <div class="card" id="oldImgCard" style="display:none">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>صور قديمة (مش بتاعة أي طالب)</h2></div>
+        <button class="help" data-help="oldimg">؟</button>
+      </div>
+      <div class="row">
+        <span class="muted" id="oldImgInfo">—</span>
+        <button class="ghost" onclick="restoreOldImages()"><svg class="ic" aria-hidden="true"><use href="#i-undo"></use></svg> رجّعها لمجلد الصور</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ترتيب مجموعة ===================== -->
+  <section id="tab-order">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>ترتيب صور مجموعة بالترتيب (مع الغياب)</h2></div>
+        <button class="help" data-help="order">؟</button>
+      </div>
+      <div class="row">
+        <select id="ordGrade" onchange="loadGroupStudents()"><option value="">اختر الصف</option></select>
+        <select id="ordGroup" onchange="loadGroupStudents()"><option value="">اختر المجموعة</option></select>
+        <span class="muted" id="ordInfo"></span>
+      </div>
+      <div class="checklist" id="ordList" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="ghost" onclick="markAll(true)">تحديد الكل حاضر</button>
+        <button class="ghost" onclick="markAll(false)">تحديد الكل غائب</button>
+      </div>
+      <div class="drop" id="ordDrop" style="margin-top:12px">اضغط لاختيار صور المجموعة بالترتيب (أو PDF متعدد الصفحات)</div>
+      <input type="file" id="ordFile" multiple accept=".jpg,.jpeg,.png,.pdf" style="display:none">
+      <div id="ordResult" class="muted" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ===================== أكواد QR ===================== -->
+  <section id="tab-qr">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>اختيار الصف والمجموعة</h2></div>
+        <button class="help" data-help="examscope">؟</button>
+      </div>
+      <div class="row">
+        <select id="qrGrade" onchange="qrFillGroups()" style="min-width:170px"><option value="">كل الصفوف</option></select>
+        <select id="qrGroup" onchange="qrFillGroups()" style="min-width:140px"><option value="">كل المجموعات</option></select>
+      </div>
+      <p class="muted" id="qrInfo" style="margin-top:10px">—</p>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>١) ارفع ورق الإجابة بعد التصحيح</h2></div>
+        <button class="help" data-help="scan">؟</button>
+      </div>
+      <div class="drop" id="qrDrop">اضغط لاختيار ملف PDF أو صور ورق الإجابة</div>
+      <input type="file" id="qrScanFile" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="qrDry"> فحص بس (من غير ما يحفظ الصور)</label>
+      </div>
+      <div id="qrScanResult" class="muted" style="margin-top:10px">—</div>
+      <div style="overflow:auto;margin-top:10px">
+        <table id="qrTable">
+          <thead><tr><th>الكود</th><th>الطالب</th><th>الصف / المجموعة</th><th>عدد الورق</th><th>الحالة</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="qrUnknownBox" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>٢) امتحان مخصص لكل طالب (نسخة باسم كل طالب)</h2></div>
+        <button class="help" data-help="exam">؟</button>
+      </div>
+      <div class="row">
+        <input type="file" id="examFile" accept=".pdf" style="display:none">
+        <label class="filebtn" for="examFile"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg> اختيار ملف الامتحان (PDF)</label>
+        <span class="muted" id="examFileName">مفيش ملف مختار</span>
+        <button class="ghost" onclick="loadExamStudents()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg> حدّث عدد الطلاب</button>
+        <span class="muted" id="examCount">—</span>
+        <span class="muted" id="examCap"></span>
+      </div>
+      <div id="examList" style="max-height:220px;overflow:auto;margin-top:10px"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="act" onclick="buildExam(false)"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg> توليد الكل</button>
+        <button class="ghost" onclick="buildExam(true)"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg> معاينة أول نسخة</button>
+        <button class="ghost" onclick="openSpotPicker()"><svg class="ic" aria-hidden="true"><use href="#i-wand"></use></svg> حدّد مكان البلوك بنفسك</button>
+        <span class="muted" id="examProgress">—</span>
+      </div>
+      <div id="spotPicker" style="display:none;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px">
+        <h3 style="margin:0 0 8px">حدّد مكان البلوك على أول صفحة (أول صفحة بس)</h3>
+        <p class="muted" id="spotHint" style="margin:0 0 10px">اسحب البلوك بالموس أو اكتب الإحداثيات. المستطيلات الرمادية هي محتوى الصفحة.</p>
+        <div class="row" style="align-items:flex-start;gap:16px">
+          <div id="spotCanvas" style="position:relative;background:#fff;border:1px solid var(--line-2);flex:0 0 auto"></div>
+          <div style="min-width:200px">
+            <div class="row"><label class="muted">من الشمال (مم)</label><input id="spotXmm" type="number" step="1" style="width:90px" oninput="setSpotFromInputs()"></div>
+            <div class="row"><label class="muted">من تحت (مم)</label><input id="spotYmm" type="number" step="1" style="width:90px" oninput="setSpotFromInputs()"></div>
+            <p class="muted" style="font-size:12px">الأرقام محسوبة من ركن الصفحة (الشمال/تحت) زي أي برنامج PDF.</p>
+            <button class="act" onclick="usePickedSpot()">كمّل التوليد بالمكان ده</button>
+            <button class="ghost" onclick="closeSpotPicker()">إلغاء</button>
+            <div class="muted" id="spotMsg" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:8px">مفيش رقم ولي أمر على الورقة · باقي الصفحات زي ما هي بالحرف.</p>
+    </div>
+  </section>
+
+  <!-- ===================== التصحيح ===================== -->
+  <section id="tab-grading">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>امتحانات التصحيح</h2></div>
+        <button class="help" data-help="grading">؟</button>
+      </div>
+      <div class="row">
+        <input id="grTitle" placeholder="اسم الامتحان" title="مثال: الدراسات الاجتماعية — النموذج الثاني" dir="auto" style="min-width:330px">
+        <input id="grGrade" placeholder="الصف (اختياري)" dir="auto" style="width:170px">
+        <input id="grGroup" placeholder="المجموعة (اختياري)" dir="auto" style="width:140px">
+        <button class="act" onclick="grCreate()"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> امتحان جديد</button>
+      </div>
+      <div id="grList" class="grlist"></div>
+    </div>
+
+    <div id="grWork" style="display:none">
+      <div class="card">
+        <div class="chead">
+          <div class="hl"><span class="dot"></span><h2>١) نموذج الإجابة ودرجات الأسئلة</h2></div>
+          <button class="help" data-help="grkey">؟</button>
+        </div>
+        <div class="row" style="align-items:stretch">
+          <div class="drop" id="grKeyDrop" style="flex:1 1 320px">ارفع نموذج الإجابة (PDF أو صور) — البرنامج بيبعته مع حزمة التصحيح</div>
+          <input type="file" id="grKeyFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+        </div>
+        <div id="grKeyList" class="muted" style="margin-top:8px">مفيش نموذج إجابة مرفوع</div>
+        <div class="grsec" id="grSections"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="act" onclick="grBuildQuestions()"><svg class="ic" aria-hidden="true"><use href="#i-table"></use></svg> اعمل جدول الأسئلة</button>
+          <span class="muted" id="grMaxInfo">—</span>
+        </div>
+        <div style="overflow:auto;margin-top:10px;max-height:440px">
+          <table id="grQTable">
+            <thead><tr><th>السؤال</th><th>النوع</th><th>الدرجة</th><th>الإجابة الصحيحة (المقالي مالوش إجابة)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">الموضوعي بيتصحح صح/غلط بس. المقالي بيتقيّم صفر أو نص أو كامل — مفيش كسور تانية. لو للسؤال أكتر من إجابة صحيحة اكتبهم بعلامة | بينهم.</p>
+      </div>
+
+      <div class="card">
+        <div class="chead">
+          <div class="hl"><span class="dot"></span><h2>٢) ورق الطلبة</h2></div>
+          <button class="help" data-help="grpages">؟</button>
+        </div>
+        <div class="drop" id="grDrop">ارفع ورق الطلبة — ملف PDF واحد أو صور متعددة. البرنامج بيقرا الـQR ويوزّع كل ورقة على صاحبها.</div>
+        <input type="file" id="grFiles" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+        <div id="grScanMsg" class="muted" style="margin-top:10px">—</div>
+        <div class="row" style="margin-top:8px">
+          <button class="ghost" onclick="grRefreshPages()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg> حدّث عدد الأوراق</button>
+          <span class="muted" id="grStudentsInfo">—</span>
+        </div>
+        <div style="overflow:auto;margin-top:10px;max-height:420px">
+          <table id="grStudents">
+            <thead><tr><th>الكود</th><th>الطالب</th><th>الأوراق</th><th>الحالة</th><th>الدرجة</th><th>الورق المصحح</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chead">
+          <div class="hl"><span class="dot"></span><h2>٣) حزمة التصحيح والرجوع</h2></div>
+          <button class="help" data-help="grpack">؟</button>
+        </div>
+        <div class="row">
+          <button class="act" onclick="grBuildPackage()"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg> صدّر حزمة التصحيح</button>
+          <span class="muted" id="grPkgInfo">—</span>
+        </div>
+        <div id="grParts" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:14px;align-items:stretch">
+          <div class="drop" id="grImportDrop" style="flex:1 1 320px">استورد ملف الرجوع (JSON) — الدرجات والعلامات</div>
+          <input type="file" id="grImportFile" multiple accept=".json,application/json" style="display:none">
+        </div>
+        <div id="grImportMsg" class="muted" style="margin-top:8px">—</div>
+        <details style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700">شكل ملف الرجوع (بالحرف)</summary>
+          <pre id="grSchema" class="grpre"></pre>
+          <button class="ghost" onclick="grDownloadTemplate()">نزّل نموذج فاضي للطلبة</button>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="chead">
+          <div class="hl"><span class="dot"></span><h2>٤) الكشف النهائي</h2></div>
+          <button class="help" data-help="grsheet">؟</button>
+        </div>
+        <div class="row">
+          <button class="act" onclick="grExport('excel')"><svg class="ic" aria-hidden="true"><use href="#i-doc"></use></svg> كشف Excel</button>
+          <button class="ghost" onclick="grExport('pdf')"><svg class="ic" aria-hidden="true"><use href="#i-doc"></use></svg> كشف PDF</button>
+          <span class="muted" id="grSheetInfo">—</span>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="ghost" onclick="grApprove()">راجعت التحذيرات — اسمح بإرسالهم</button>
+          <span class="muted">اللي عليه تحذير، أو ورقته في الامتحان ومن غير نتيجة، مابيتبعتلوش لحد ما تراجعه.</span>
+        </div>
+        <div style="overflow:auto;margin-top:10px;max-height:420px">
+          <table id="grSheet">
+            <thead><tr><th>الكود</th><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>الحالة</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint" id="grSendHint">الإرسال بيبعت الصور المصححة + سطر الدرجة: «شيت [الطالب] — امتحان [الامتحان] — الدرجة: [الدرجة] من [النهائية]». مفيش تغيير تاني في منطق الإرسال.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== التوزيع ===================== -->
+  <section id="tab-assign">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>توزيع أولياء الأمور على الأرقام</h2></div>
+        <button class="help" data-help="assign">؟</button>
+      </div>
+      <div class="row">
+        <button class="act" onclick="autoAssign()"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg> توزيع تلقائي متوازن</button>
+        <button class="ghost" onclick="byGroupAssign()"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg> توزيع حسب الصف/المجموعة</button>
+        <button class="danger" onclick="resetAssign()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg> إعادة توزيع الكل من الأول</button>
+      </div>
+      <div class="grid" id="assignStats" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>تغيير رقم ولي أمر يدويًا</h2></div>
+        <button class="help" data-help="manualassign">؟</button>
+      </div>
+      <div class="row">
+        <input id="mPhone" placeholder="01xxxxxxxxx" dir="ltr" style="width:180px">
+        <select id="mSender" style="min-width:180px"></select>
+        <button class="act" onclick="manualAssign()">حفظ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>توزيع يدوي بالصفوف والمجموعات</h2></div>
+        <button class="help" data-help="rules">؟</button>
+      </div>
+      <div id="assignRules" class="muted">—</div>
+    </div>
+  </section>
+
+  <!-- ===================== الإرسال ===================== -->
+  <section id="tab-send">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>إعدادات الإرسال</h2></div>
+        <button class="help" data-help="sendcfg">؟</button>
+      </div>
+      <div class="row">
+        <label class="muted">أقل فاصل (ثانية) <input id="dMin" type="number" min="40" value="40" style="width:90px"></label>
+        <label class="muted">أكبر فاصل (ثانية) <input id="dMax" type="number" min="40" value="90" style="width:90px"></label>
+        <label class="muted">الفاصل بين صور نفس الرقم (ثانية) <input id="sameGap" type="number" step="0.1" min="2" max="10" value="3" style="width:90px"></label>
+        <label class="muted">حد الرسائل اليومي للرقم <input id="dCap" type="number" value="50" style="width:90px"></label>
+        <label class="muted">أقصى رسايل لولي الأمر في اليوم <input id="parentMax" type="number" min="1" max="50" value="15" style="width:90px"></label>
+        <button class="ghost" onclick="saveSettings()"><svg class="ic" aria-hidden="true"><use href="#i-save"></use></svg> حفظ</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted">استراحة بعد كل <input id="restEvery" type="number" min="0" max="200" value="10" style="width:70px"> ولي أمر</label>
+        <label class="muted">مدة الاستراحة (دقيقة) <input id="restMinutes" type="number" min="0" max="240" value="10" style="width:70px"></label>
+        <span class="muted">كل رقم بياخد استراحته لوحده، والعدد والمدة بيتغيروا شوية كل مرة. 0 = من غير استراحة.</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="hoursOn" onchange="saveSettings()"> ابعت بس من الساعة <input id="hourFrom" type="number" min="0" max="24" value="9" style="width:64px"> لحد الساعة <input id="hourTo" type="number" min="0" max="24" value="21" style="width:64px"></label>
+        <span class="muted">بنظام 24 ساعة (21 = 9 بالليل). برّه الوقت ده البرنامج بيستنى ويكمل لوحده.</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="warmup" onchange="saveSettings()"> تسخين الأرقام الجديدة: 15 رسالة أول يوم، و5 زيادة بعد كل يوم الرقم اشتغل فيه، لحد الحد اليومي</label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted" style="color:var(--bad)"><input type="checkbox" id="ignoreDailyCap" onchange="saveSettings()"> <svg class="ic" aria-hidden="true"><use href="#i-alert"></use></svg> تجاوز الحد اليومي (مرة واحدة، وأقصى 200 رسالة للرقم)</label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="testMode" onchange="saveSettings()"> وضع تجريبي (كل الرسائل تروح لرقم واحد)</label>
+        <input id="testNumber" placeholder="01xxxxxxxxx" dir="ltr" style="width:170px" onchange="saveSettings()">
+        <label class="muted">عدد أولياء الأمور في الاختبار <input id="testLimit" type="number" min="1" max="200" value="1" style="width:70px" onchange="saveSettings()"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="stampCode" onchange="saveSettings()"> اكتب كود الطالب أسفل كل صورة (بيخلي كل صورة مختلفة)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg> وضع السرعة — أرقام كتير شغالة في نفس الوقت</h2></div>
+        <button class="help" data-help="speed">؟</button>
+      </div>
+      <div class="row">
+        <label class="muted">عدد الأرقام اللي بتبعت مع بعض <input id="conc" type="number" min="1" max="10" value="3" style="width:80px" oninput="showConcWarn(Number(this.value)||1)"></label>
+        <button class="ghost" onclick="saveConc()"><svg class="ic" aria-hidden="true"><use href="#i-save"></use></svg> حفظ</button>
+        <span class="muted">٣ أو ٤ أرقام = أسرع ٣–٤ مرات، وكل رقم لسه بيبعت نفس عدده الآمن في اليوم.</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted">تأخير البدء العشوائي (بالدقايق) <input id="startSpread" type="number" min="0" max="15" value="2" style="width:70px"></label>
+        <button class="ghost" onclick="saveStartSpread()"><svg class="ic" aria-hidden="true"><use href="#i-save"></use></svg> حفظ</button>
+        <span class="muted">كل رقم بيبدأ بعد تأخير عشوائي مختلف عشان الأرقام ماتبعتش أول رسالة في نفس اللحظة.</span>
+      </div>
+      <div id="concWarn" class="chip warn" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;white-space:normal">
+        <svg class="ic" aria-hidden="true"><use href="#i-alert"></use></svg> أنت شغّال بـ <b id="concWarnN">5</b> أرقام مع بعض. التوازي العالي بيوفّر وقت، بس بيكبّر خطر الحظر — خصوصًا مع أرقام جديدة. لو الأرقام لسه بتسخن، خلّيها ٢ أو ٣.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg> نطاق الإرسال (الصفوف والمجموعات)</h2></div>
+        <button class="help" data-help="scope">؟</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <button class="ghost" onclick="scopeAll(true)">تحديد الكل</button>
+        <button class="ghost" onclick="scopeAll(false)">إلغاء الكل</button>
+        <button class="act" onclick="saveScope()"><svg class="ic" aria-hidden="true"><use href="#i-save"></use></svg> حفظ النطاق</button>
+        <span class="muted" id="scopeInfo">—</span>
+      </div>
+      <div class="checklist" id="scopeList"></div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="combineAll" onchange="saveScope()"> اجمع كل أبناء ولي الأمر في رسالة واحدة (حتى لو في صفوف/مجموعات مختلفة)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>رسالة الترحيب</h2></div>
+        <button class="help" data-help="welcome">؟</button>
+      </div>
+      <div class="row">
+        <span class="muted">رسالة الترحيب مابتنزلش مع الشيت خلاص — بتتبعت بزر «الترحيب فقط» مرة واحدة لكل ولي أمر، وبعد كده الترحيب التاني بيتبعت تلقائيًا للي مردش بعد الأيام اللي تحت.</span>
+      </div>
+      <div class="sec-title">صياغات رسالة الترحيب</div>
+      <div id="welcomeVariants"></div>
+      <div class="row" style="margin-top:6px">
+        <button class="ghost" onclick="addVariant('welcomeVariants')"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> ضيف صياغة</button>
+        <span class="muted" id="welcomeVariantCount">—</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="welcomeRepeat"> ترحيب تاني مرة واحدة لو مردش بعد</label>
+        <input id="welcomeRepeatDays" type="number" min="1" max="30" value="4" style="width:70px">
+        <span class="muted">يوم</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="act" onclick="saveWelcome()"><svg class="ic" aria-hidden="true"><use href="#i-save"></use></svg> حفظ</button>
+        <button class="ghost" onclick="resetWelcome()" title="بيرجّع الترحيب للمردوشين بس — اللي استلموا ترحيبين وماردّوش. اللي رد مايتلمسش."><svg class="ic" aria-hidden="true"><use href="#i-repeat"></use></svg> إعادة إرسال الترحيب للمردوشين</button>
+        <button class="ghost" onclick="resetWelcome('all')" title="خيار منفصل: يرجّع الترحيب من الأول لكل الأرقام، حتى اللي ردوا.">لكل الأرقام</button>
+        <span class="muted" id="welcomeInfo">—</span>
+      </div>
+      <div class="sec-title">صياغات نص الصورة (الكابشن)</div>
+      <div id="captionVariants"></div>
+      <div class="row" style="margin-top:6px">
+        <button class="ghost" onclick="addVariant('captionVariants')"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> ضيف صياغة</button>
+        <span class="muted" id="captionVariantCount">—</span>
+      </div>
+      <div class="sec-title">رسالة بديلة لولي الأمر اللي مفيش له صورة</div>
+      <label class="muted"><input type="checkbox" id="sendMissingText" onchange="saveSettings()"> ابعت الرسالة دي (الأفضل مقفولة: نفس الكلام لناس كتير = خطر حظر)</label>
+      <textarea id="missingText" class="varea" rows="2" style="width:100%"></textarea>
+    </div>
+
+    <div class="card" id="ignoreWarn" style="display:none">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2><svg class="ic" aria-hidden="true"><use href="#i-alert"></use></svg> الاستبعاد التلقائي شغال</h2></div>
+        <button class="help" data-help="ignore">؟</button>
+      </div>
+      <p class="muted" style="margin:0">أي ولي أمر ياخد ترحيبين وماردّش بيتعلّم «مردش» ومايتبعتلوش شيتات أوتوماتيك. دلوقتي فيه <b id="ignoredCount">0</b> ولي أمر مستثنيين.</p>
+    </div>
+
+    <div class="card">
+      <div class="chead"><div class="hl"><span class="dot"></span><h2>طلبوا وقف الرسايل</h2></div></div>
+      <p class="muted" style="margin:0 0 8px">أي ولي أمر يرد بكلمة «وقف» مابيتبعتلوش حاجة تاني. تقدر تضيف رقم بإيدك.</p>
+      <div class="row"><input id="optoutPhone" placeholder="01xxxxxxxxx" dir="ltr" style="width:170px"><button class="ghost" onclick="setOptout($('optoutPhone').value, true)">وقّف الرسايل عنه</button></div>
+      <div id="optoutList" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>التشغيل</h2></div>
+        <button class="help" data-help="run">؟</button>
+      </div>
+      <div class="row">
+        <button class="ok" onclick="startSend(false)"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg> ابدأ الإرسال</button>
+        <button class="ghost" onclick="startSend(true)"><svg class="ic" aria-hidden="true"><use href="#i-repeat"></use></svg> إعادة محاولة الفاشل</button>
+        <button class="ghost" id="unsureBtn" style="display:none" onclick="retryUnsure()">إعادة المش مؤكد (<span id="unsureN">0</span>)</button>
+        <button class="ghost" onclick="pauseSend()"><svg class="ic" aria-hidden="true"><use href="#i-pause"></use></svg> إيقاف مؤقت</button>
+        <button class="danger" onclick="stopSend()"><svg class="ic" aria-hidden="true"><use href="#i-stop"></use></svg> إيقاف تام</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="includeIgnored"> ابعت للمردوشين كمان</label>
+        <span class="muted" id="ignoredInfo">—</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" onclick="sendWelcomeOnly()"><svg class="ic" aria-hidden="true"><use href="#i-message"></use></svg> إرسال الترحيب فقط</button>
+        <span class="muted">بيبعت الترحيب لوحده — من غير شيتات ومن غير رسائل بديلة</span>
+      </div>
+      <div style="margin:16px 0">
+        <div class="progress"><i id="bar"></i></div>
+        <div id="startBanner" class="muted" style="display:none;margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--field-2)"></div>
+        <div class="muted" id="progTxt" style="margin-top:8px">—</div>
+        <div id="deferWarn" style="display:none;margin-top:8px;padding:8px 12px;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:var(--warn);font-size:13px"></div>
+      </div>
+      <div class="log" id="sendLog"></div>
+    </div>
+  </section>
+
+  <!-- ===================== التقرير ===================== -->
+  <section id="tab-report">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>تقرير Excel</h2></div>
+        <button class="help" data-help="report">؟</button>
+      </div>
+      <div class="row">
+        <button class="act" onclick="makeReport()"><svg class="ic" aria-hidden="true"><use href="#i-chart"></use></svg> إنشاء التقرير (Excel)</button>
+        <button class="act" onclick="makeReportPdf()"><svg class="ic" aria-hidden="true"><use href="#i-doc"></use></svg> تصدير PDF</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="examName" placeholder="اسم الامتحان (اختياري)" title="بيظهر في هيدر الـPDF" dir="auto" style="max-width:340px">
+      </div>
+      <div id="reportBox" class="muted" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>تصفير السجل</h2></div>
+        <button class="help" data-help="clearlog">؟</button>
+      </div>
+      <div class="row">
+        <button class="ghost" onclick="newExam()">امتحان جديد</button>
+        <button class="danger" onclick="clearLog()"><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg> مسح سجل الإرسال</button>
+        <button class="ghost" onclick="clearTestLog()"><svg class="ic" aria-hidden="true"><use href="#i-filter"></use></svg> مسح سطور التجربة بس</button>
+        <button class="ghost" onclick="pruneReplies()"><svg class="ic" aria-hidden="true"><use href="#i-filter"></use></svg> تنقية الردود (أرقام مش أولياء أمور)</button>
+      </div>
+      <p class="hint">مسح السجل بيمسح سجل الإرسال فقط — مش الصور ولا الطلاب.</p>
+    </div>
+  </section>
+
+  <!-- ===================== الإعدادات ===================== -->
+  <section id="tab-settings">
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>المظهر</h2></div>
+        <button class="help" data-help="theme">؟</button>
+      </div>
+      <div class="row">
+        <button class="ghost" onclick="setTheme('light')"><svg class="ic" aria-hidden="true"><use href="#i-sun"></use></svg> الوضع الفاتح</button>
+        <button class="ghost" onclick="setTheme('dark')"><svg class="ic" aria-hidden="true"><use href="#i-moon"></use></svg> الوضع المظلم</button>
+        <span class="muted" id="themeInfo">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>الجهاز والطاقة</h2></div>
+        <button class="help" data-help="power">؟</button>
+      </div>
+      <div class="row">
+        <label class="muted"><input type="checkbox" id="keepAwake" onchange="saveKeepAwake()"> منع الجهاز من النوم طول ما البرنامج شغال</label>
+        <span class="muted" id="keepAwakeInfo">—</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <span class="muted" id="clockInfo">النهاردة: —</span>
+        <button class="ghost" onclick="resetClockFloor()" title="لو ساعة الويندوز كانت غلط ورجّعتها">تصفير ساعة البرنامج</button>
+      </div>
+      <div class="muted" style="margin-top:6px">ساعة البرنامج مابترجعش لورا عشان عدّاد اليوم مايتصفّرش لو ساعة الجهاز رجعت. لو الساعة سبقت لقدام بالغلط (سنة ٢٠٢٨ مثلًا)، اضغط «تصفير ساعة البرنامج».</div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>فحص الأرقام (الذاكرة)</h2></div>
+        <button class="help" data-help="jidmap">؟</button>
+      </div>
+      <div class="row">
+        <button class="ghost" onclick="clearJidmap()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg> مسح ذاكرة فحص الأرقام</button>
+        <span class="muted" id="jidInfo">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead">
+        <div class="hl"><span class="dot"></span><h2>إرشادات التشغيل الآمن</h2></div>
+        <button class="help" data-help="safety">؟</button>
+      </div>
+      <p class="muted" style="margin:0">تسخين الأرقام، التوزيع على أكتر من شبكة، والتوقف الفوري عند أي بلوك — كل التفاصيل في «؟».</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="helpModal">
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="mhead">
+      <h3 id="helpTitle">شرح</h3>
+      <button class="help" onclick="closeHelp()" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="mbody" id="helpBody"></div>
+    <div class="mfoot"><button class="ghost" onclick="closeHelp()">تمام</button></div>
+  </div>
+</div>
+
+<script src="app.js?v=2.20.11"></script>
+</body>
+</html>
